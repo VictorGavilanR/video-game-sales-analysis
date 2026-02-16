@@ -1,0 +1,78 @@
+table 'public v_analisis_geografico'
+	lineageTag: bda90111-59dc-4982-b2f1-b89ee3fe2dea
+
+	column consola
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e597c965-2364-4d8c-a7ee-9c50d51cb3ec
+		summarizeBy: none
+		sourceColumn: consola
+
+		annotation SummarizationSetBy = Automatic
+
+	column genero
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d939337c-493a-41cc-8d78-378e9ab88712
+		summarizeBy: none
+		sourceColumn: genero
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_na
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal
+		lineageTag: 6e4a8ebd-d98a-4f51-bd90-fd2fe35b34f2
+		summarizeBy: sum
+		sourceColumn: ventas_na
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ventas_eu
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal
+		lineageTag: f4eacec0-7b0b-461d-b412-e469c93a1241
+		summarizeBy: sum
+		sourceColumn: ventas_eu
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ventas_jp
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal
+		lineageTag: e0bf2e33-c985-4e58-a6fa-14292df7689c
+		summarizeBy: sum
+		sourceColumn: ventas_jp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ventas_otros
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal
+		lineageTag: cb704980-eb49-4b46-a653-9dd3555c66b6
+		summarizeBy: sum
+		sourceColumn: ventas_otros
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition 'public v_analisis_geografico' = m
+		mode: directQuery
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "videojuegos"),
+				    public_v_analisis_geografico = Origen{[Schema="public",Item="v_analisis_geografico"]}[Data]
+				in
+				    public_v_analisis_geografico
+

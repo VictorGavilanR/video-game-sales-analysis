@@ -1,0 +1,155 @@
+table 'public vgsales'
+	lineageTag: b16d5b4c-6998-41a1-820a-c48a8218d169
+
+	column name
+		dataType: string
+		lineageTag: 830f96ea-8311-4662-9697-a84d21143646
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column platform
+		dataType: string
+		lineageTag: e320c772-a554-4945-a401-19eda754ad8c
+		summarizeBy: none
+		sourceColumn: platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_of_release
+		dataType: string
+		lineageTag: e275c295-7de8-415a-a9d2-576c80829485
+		summarizeBy: none
+		sourceColumn: year_of_release
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre
+		dataType: string
+		lineageTag: 83216b48-8c5c-4a25-99c7-b77490a9e8a4
+		summarizeBy: none
+		sourceColumn: genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher
+		dataType: string
+		lineageTag: f6fc9a42-d0dd-49de-8dc2-a4655d439c0b
+		summarizeBy: none
+		sourceColumn: publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column na_sales
+		dataType: double
+		lineageTag: 506e938a-a946-4140-86bf-c90b1fa6253e
+		summarizeBy: sum
+		sourceColumn: na_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eu_sales
+		dataType: double
+		lineageTag: 2b7b8098-34ee-47e4-a15c-7077ba37bb99
+		summarizeBy: sum
+		sourceColumn: eu_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jp_sales
+		dataType: double
+		lineageTag: d5b2fd05-c89a-4a51-a93c-2cc1c88caa87
+		summarizeBy: sum
+		sourceColumn: jp_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other_sales
+		dataType: double
+		lineageTag: afcabeb6-a8a7-4598-992b-f942872b55c1
+		summarizeBy: sum
+		sourceColumn: other_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column global_sales
+		dataType: double
+		lineageTag: 11eaa082-1f59-4ee4-ba5f-4e0aa4683bc5
+		summarizeBy: sum
+		sourceColumn: global_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column critic_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 559d137f-92f3-48b9-8633-89a9b1d76bb0
+		summarizeBy: sum
+		sourceColumn: critic_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column critic_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 06c39f70-2dc9-46f1-9fac-6f39ed719a39
+		summarizeBy: sum
+		sourceColumn: critic_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_score
+		dataType: string
+		lineageTag: d29346c2-e776-4ac8-a356-f1da18359d7e
+		summarizeBy: none
+		sourceColumn: user_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 967502d6-1a81-4696-9ff4-a742315abeeb
+		summarizeBy: sum
+		sourceColumn: user_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column developer
+		dataType: string
+		lineageTag: 7628a46e-bf2b-4360-b6b2-4ee441726e17
+		summarizeBy: none
+		sourceColumn: developer
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating
+		dataType: string
+		lineageTag: e25380fe-be2f-4e11-a451-7dfc77208024
+		summarizeBy: none
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public vgsales' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "videojuegos"),
+				    public_vgsales = Origen{[Schema="public",Item="vgsales"]}[Data]
+				in
+				    public_vgsales
+
+	annotation PBI_ResultType = Table
+

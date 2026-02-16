@@ -1,0 +1,41 @@
+table 'public v_top_10_juegos'
+	lineageTag: 9883937a-f8b6-42a3-8eb9-0589f23dfc57
+
+	column juego
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3fd0440a-6836-4a36-af34-5a89878d5427
+		summarizeBy: none
+		sourceColumn: juego
+
+		annotation SummarizationSetBy = Automatic
+
+	column consola
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 539e8fde-aa87-45be-bf6d-265dce26b18c
+		summarizeBy: none
+		sourceColumn: consola
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: c1826d16-f899-4c25-b181-6f1c6f4074ea
+		summarizeBy: sum
+		sourceColumn: ventas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public v_top_10_juegos' = m
+		mode: directQuery
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "videojuegos"),
+				    public_v_top_10_juegos = Origen{[Schema="public",Item="v_top_10_juegos"]}[Data]
+				in
+				    public_v_top_10_juegos
+

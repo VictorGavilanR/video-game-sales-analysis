@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "c9cdbf3f4058d99ca034",
+  "position": {
+    "x": 149.55223880597015,
+    "y": 0,
+    "z": 7000,
+    "height": 105.67164179104481,
+    "width": 149.55223880597015,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "5",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Consolas",
+                      "fontSize": "40pt",
+                      "color": "#667eea"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Regiones",
+                    "textStyle": {
+                      "fontFamily": "DM Sans, sans-serif",
+                      "fontSize": "14pt",
+                      "color": "#888888"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "ac06710a1543af704cff"
+}

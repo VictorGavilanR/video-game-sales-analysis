@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU12",
+      "reportVersionAtImport": {
+        "visual": "2.5.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Corporativo_Premium_-_Videojue9751346451400527.json",
+      "reportVersionAtImport": {
+        "visual": "2.5.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU12",
+          "path": "BaseThemes/CY25SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "portada-videojuegos27751896565854384.jpg",
+          "path": "portada-videojuegos27751896565854384.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Dise_o4_Frame4377208899339907.png",
+          "path": "Dise_o4_Frame4377208899339907.png",
+          "type": "Image"
+        },
+        {
+          "name": "Dise_o4_Frame8560123367011636.png",
+          "path": "Dise_o4_Frame8560123367011636.png",
+          "type": "Image"
+        },
+        {
+          "name": "Corporativo_Premium_-_Videojue9751346451400527.json",
+          "path": "Corporativo_Premium_-_Videojue9751346451400527.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Dise_o4_Frame49198551596431095.png",
+          "path": "Dise_o4_Frame49198551596431095.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

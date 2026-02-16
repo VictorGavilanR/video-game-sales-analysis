@@ -1,0 +1,43 @@
+table 'public v_dominancia_decadas'
+	lineageTag: c5fb8673-7f30-434f-8f85-0ddc5ac7eb05
+
+	column consola
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 57313e4e-519d-4907-b194-c2329cbccb6c
+		summarizeBy: none
+		sourceColumn: consola
+
+		annotation SummarizationSetBy = Automatic
+
+	column decada
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1383a1e7-f26e-41a0-be1d-76ac518c7b44
+		summarizeBy: sum
+		sourceColumn: decada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ventas_totales_decada
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 37a0e5c7-2972-4835-9b3f-a139fe64773e
+		summarizeBy: sum
+		sourceColumn: ventas_totales_decada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public v_dominancia_decadas' = m
+		mode: directQuery
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "videojuegos"),
+				    public_v_dominancia_decadas = Origen{[Schema="public",Item="v_dominancia_decadas"]}[Data]
+				in
+				    public_v_dominancia_decadas
+

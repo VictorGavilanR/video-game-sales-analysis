@@ -1,0 +1,74 @@
+table 'public v_ranking_plataformas'
+	lineageTag: f99b79cd-f37a-43d8-85a7-f71a538d29b0
+
+	column cantidad_titulos
+		dataType: int64
+		formatString: #,0
+		sourceProviderType: bigint
+		lineageTag: 03375902-7326-4c82-ac8e-683b82c983a8
+		summarizeBy: sum
+		sourceColumn: cantidad_titulos
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_globales
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal
+		lineageTag: ec89d8ab-0bce-4c74-8282-5db710a7caf1
+		summarizeBy: sum
+		sourceColumn: ventas_globales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column score_promedio
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 98fb01ac-af53-4d44-8931-1b9da61a4c1e
+		summarizeBy: sum
+		sourceColumn: score_promedio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ventas_por_juego
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: a9c0056c-e11a-4e7c-9635-276dbd5e3f85
+		summarizeBy: sum
+		sourceColumn: ventas_por_juego
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column consola
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 66e2c9c5-4eb7-426f-b149-823284a43826
+		summarizeBy: none
+		sourceColumn: consola
+
+		annotation SummarizationSetBy = Automatic
+
+	column genero
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e7803c98-912e-46ab-9823-1c0c991c6d16
+		summarizeBy: none
+		sourceColumn: genero
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public v_ranking_plataformas' = m
+		mode: directQuery
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "videojuegos"),
+				    public_v_ranking_plataformas = Origen{[Schema="public",Item="v_ranking_plataformas"]}[Data]
+				in
+				    public_v_ranking_plataformas
+

@@ -1,0 +1,57 @@
+table 'public v_evolucion_regional'
+	lineageTag: f2be7c5b-b53e-42ff-9d7d-970ac88f1b73
+
+	column anio
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 04ed2630-6b4a-49ac-9fdc-3942bbe07c56
+		summarizeBy: sum
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_na
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: a8b11632-72fe-4a49-9ab1-8f0fd2bde103
+		summarizeBy: sum
+		sourceColumn: ventas_na
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ventas_eu
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 27796a7a-faa4-4b3a-b0c6-19a128834708
+		summarizeBy: sum
+		sourceColumn: ventas_eu
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ventas_jp
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 87b690db-95e5-45f8-a58d-1e70d608f4df
+		summarizeBy: sum
+		sourceColumn: ventas_jp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public v_evolucion_regional' = m
+		mode: directQuery
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "videojuegos"),
+				    public_v_evolucion_regional = Origen{[Schema="public",Item="v_evolucion_regional"]}[Data]
+				in
+				    public_v_evolucion_regional
+
+	annotation PBI_ResultType = Table
+

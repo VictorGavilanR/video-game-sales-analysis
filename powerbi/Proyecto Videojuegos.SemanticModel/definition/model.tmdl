@@ -1,0 +1,24 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public vgsales","public v_ranking_plataformas","public v_evolucion_plataformas","public v_dominancia_decadas","public v_top_10_juegos","public v_analisis_geografico","public v_evolucion_regional"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public vgsales'
+ref table 'public v_ranking_plataformas'
+ref table 'public v_evolucion_plataformas'
+ref table 'public v_dominancia_decadas'
+ref table 'public v_top_10_juegos'
+ref table 'public v_analisis_geografico'
+ref table 'public v_evolucion_regional'
+
+ref cultureInfo es-ES
+

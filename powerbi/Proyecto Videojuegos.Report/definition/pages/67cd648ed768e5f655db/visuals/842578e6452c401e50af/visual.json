@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "842578e6452c401e50af",
+  "position": {
+    "x": 0.68166629538872414,
+    "y": 0,
+    "z": 4000,
+    "height": 36.578437119538258,
+    "width": 448.65671641791045,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "INFORME DE INVESTIGACIÓN",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#764ba2"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "14c5766c87405074bc90"
+}

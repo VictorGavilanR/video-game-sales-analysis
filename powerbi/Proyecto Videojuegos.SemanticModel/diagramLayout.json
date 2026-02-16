@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 212,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 203.72079629716688,
+            "y": 44.183248540921852
+          },
+          "nodeIndex": "public vgsales",
+          "nodeLineageTag": "b16d5b4c-6998-41a1-820a-c48a8218d169",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 545.72079629716688,
+            "y": 286.45549902728123
+          },
+          "nodeIndex": "public v_dominancia_decadas",
+          "nodeLineageTag": "c5fb8673-7f30-434f-8f85-0ddc5ac7eb05",
+          "size": {
+            "height": 152,
+            "width": 354
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 539.720796297167,
+            "y": 84.455499027281235
+          },
+          "nodeIndex": "public v_evolucion_plataformas",
+          "nodeLineageTag": "190f35e0-1e4e-4efd-9bb8-a3b771ff1fad",
+          "size": {
+            "height": 176,
+            "width": 351
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 956.720796297167,
+            "y": 74.727749513640617
+          },
+          "nodeIndex": "public v_ranking_plataformas",
+          "nodeLineageTag": "f99b79cd-f37a-43d8-85a7-f71a538d29b0",
+          "size": {
+            "height": 200,
+            "width": 408
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 965.720796297167,
+            "y": 293.45549902728123
+          },
+          "nodeIndex": "public v_top_10_juegos",
+          "nodeLineageTag": "9883937a-f8b6-42a3-8eb9-0589f23dfc57",
+          "size": {
+            "height": 152,
+            "width": 413
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 538.00000000000011,
+            "y": 455.45549902728123
+          },
+          "nodeIndex": "public v_analisis_geografico",
+          "nodeLineageTag": "bda90111-59dc-4982-b2f1-b89ee3fe2dea",
+          "size": {
+            "height": 224,
+            "width": 391
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 965,
+            "y": 469.36387475682034
+          },
+          "nodeIndex": "public v_evolucion_regional",
+          "nodeLineageTag": "f2be7c5b-b53e-42ff-9d7d-970ac88f1b73",
+          "size": {
+            "height": 215,
+            "width": 386
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

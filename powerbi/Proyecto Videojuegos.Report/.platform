@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Proyecto Videojuegos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "43be45d2-5f53-4ea4-b5b6-9117330b0312"
+  }
+}

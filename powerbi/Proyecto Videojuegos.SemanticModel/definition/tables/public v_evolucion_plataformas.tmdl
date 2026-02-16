@@ -1,0 +1,53 @@
+table 'public v_evolucion_plataformas'
+	lineageTag: 190f35e0-1e4e-4efd-9bb8-a3b771ff1fad
+
+	column consola
+		dataType: string
+		isKey
+		sourceProviderType: nvarchar(max)
+		lineageTag: 1ab84f8a-6111-44d4-aa47-0e44e18e5cfa
+		summarizeBy: none
+		sourceColumn: consola
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: edac07e7-541d-414d-a0ed-5ea491116577
+		summarizeBy: sum
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ventas_anuales
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 8f92782b-3463-4a89-9d8f-22f73da50f2f
+		summarizeBy: sum
+		sourceColumn: ventas_anuales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cantidad_lanzamientos
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 466ee87f-46fe-4fb1-a2ac-dddf3f802a97
+		summarizeBy: sum
+		sourceColumn: cantidad_lanzamientos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public v_evolucion_plataformas' = m
+		mode: directQuery
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "videojuegos"),
+				    public_v_evolucion_plataformas = Origen{[Schema="public",Item="v_evolucion_plataformas"]}[Data]
+				in
+				    public_v_evolucion_plataformas
+
